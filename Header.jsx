@@ -4,7 +4,7 @@
     return (
     <header className="header">
     <h1 className="header-title">
-    <Link to="/about" style ={{color: '#fff', marginLeft: '1rem', fontSize: '0.8rem'}}>
+    <Link to="/about">
     {title}
     </Link>
     </h1>

@@ -1,7 +1,10 @@
- import {Link} from 'react-router-dom'
+ import {useState} from "react";
+ import {Link} from 'react-router-dom';
 
  const Article = ({ post }) => {
-    return (
+   const [Expanded, setExpanded] = useState(false);
+    
+   return (
     <article className="article-card">
     <div className="article-image-container">
     <img src={post.image} alt={post.title} className="article-image" />
@@ -15,12 +18,15 @@
     <strong>{post.author}:</strong> | {post.date}
     </p>
 
-    <p className="article-description">
+    <p className={`article-description ${Expanded ? 'expanded' : ''}`}>
     {post.description}</p>
 
-    <Link to="/about" className="read-more">
-    Read More →
-    </Link>
+    <button
+     className="read-more"
+       onClick={() => setExpanded(!Expanded)}
+      >
+      {Expanded ? 'Show Less ↑' : 'Read More →'}
+    </button>
     </div>
     </article>
     );
